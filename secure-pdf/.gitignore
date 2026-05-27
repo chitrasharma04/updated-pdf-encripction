@@ -1,0 +1,31 @@
+# ── Python ──────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# ── Flask / App ──────────────────
+instance/
+.webassets-cache
+.env
+
+# ── CRITICAL: Never commit these ──
+.server.key          # Master AES-256 encryption key
+uploads/             # Encrypted user files
+uploads/.metadata.json
+
+# ── OS ───────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ───────────────────────
+.vscode/
+.idea/
+*.swp

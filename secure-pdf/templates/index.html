@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultPDF — Secure PDF Encryption</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Ambient Background ─────────────────────────────────── -->
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <div class="logo__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="2" width="18" height="24" rx="3" fill="#e8e3ff" stroke="#7c6aff" stroke-width="1.5"/>
+            <rect x="10" y="2" width="12" height="10" rx="2" fill="#7c6aff" opacity="0.15"/>
+            <path d="M10 2 L22 14" stroke="#7c6aff" stroke-width="1.5"/>
+            <circle cx="22" cy="22" r="8" fill="#0f0e17" stroke="#7c6aff" stroke-width="1.5"/>
+            <path d="M19 22.5 L21 24.5 L25 20" stroke="#7c6aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo__text">VaultPDF</span>
+      </div>
+      <div class="header__badge">
+        <span class="badge__dot"></span>
+        AES-256 Encrypted
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ──────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__eyebrow">Enterprise-Grade Security</div>
+      <h1 class="hero__title">
+        Your PDFs,<br/>
+        <span class="hero__title--accent">Fort Knox'd.</span>
+      </h1>
+      <p class="hero__sub">
+        Upload any PDF. We silently encrypt it with AES-256 on our servers.<br/>
+        Download it anytime — no passwords, no hassle, just security.
+      </p>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <div class="stat-card__value" id="statFiles">—</div>
+        <div class="stat-card__label">Files Secured</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-card__value" id="statSize">—</div>
+        <div class="stat-card__label">Total Encrypted</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-card__value">AES-256</div>
+        <div class="stat-card__label">Encryption Standard</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-card__value status-live" id="statStatus">● Active</div>
+        <div class="stat-card__label">Vault Status</div>
+      </div>
+    </div>
+
+    <!-- Upload Zone -->
+    <section class="upload-section">
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-zone__inner">
+          <div class="upload-zone__icon" id="uploadIcon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#f0eeff" stroke="#7c6aff" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M32 42 L32 24" stroke="#7c6aff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M24 31 L32 23 L40 31" stroke="#7c6aff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 45 L42 45" stroke="#7c6aff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="upload-zone__text">
+            <p class="upload-zone__headline">Drop your PDF here</p>
+            <p class="upload-zone__sub">or <label for="fileInput" class="upload-zone__browse">browse files</label></p>
+          </div>
+          <div class="upload-zone__meta">PDF only · Max 50 MB · AES-256 encrypted instantly</div>
+          <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden />
+        </div>
+
+        <!-- Progress overlay -->
+        <div class="upload-progress" id="uploadProgress">
+          <div class="progress-icon">
+            <svg class="progress-icon__spinner" viewBox="0 0 50 50">
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#7c6aff" stroke-width="3" stroke-linecap="round" stroke-dasharray="94 32"/>
+            </svg>
+            <div class="progress-icon__lock">🔐</div>
+          </div>
+          <p class="progress-label" id="progressLabel">Encrypting with AES-256…</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast notifications -->
+      <div class="toast-container" id="toastContainer"></div>
+    </section>
+
+    <!-- File Vault -->
+    <section class="vault-section">
+      <div class="vault-header">
+        <div>
+          <h2 class="vault-title">Encrypted Vault</h2>
+          <p class="vault-sub">All files are stored as AES-256 encrypted <code>.enc</code> blobs — never as plaintext.</p>
+        </div>
+        <button class="btn btn--ghost" onclick="loadFiles()">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+            <path d="M17 10A7 7 0 1 1 10 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14 3 L10 3 L10 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- File List -->
+      <div class="file-list" id="fileList">
+        <!-- Populated by JS -->
+        <div class="file-list__empty" id="emptyState">
+          <div class="empty-icon">🔒</div>
+          <p class="empty-title">Your vault is empty</p>
+          <p class="empty-sub">Upload a PDF to secure it with AES-256 encryption</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-section">
+      <h2 class="how-title">How It Works</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step__num">01</div>
+          <div class="how-step__icon">📄</div>
+          <h3 class="how-step__title">Upload PDF</h3>
+          <p class="how-step__desc">Drag & drop or browse your PDF file. It's transmitted over a secure connection.</p>
+        </div>
+        <div class="how-step__arrow">→</div>
+        <div class="how-step">
+          <div class="how-step__num">02</div>
+          <div class="how-step__icon">🔑</div>
+          <h3 class="how-step__title">AES-256 Encryption</h3>
+          <p class="how-step__desc">Our server immediately encrypts your file using AES-256-CBC with a random IV. The original is destroyed.</p>
+        </div>
+        <div class="how-step__arrow">→</div>
+        <div class="how-step">
+          <div class="how-step__num">03</div>
+          <div class="how-step__icon">🛡️</div>
+          <h3 class="how-step__title">Secure Storage</h3>
+          <p class="how-step__desc">Only the encrypted <code>.enc</code> file is stored. Keys never leave the server. No plaintext on disk.</p>
+        </div>
+        <div class="how-step__arrow">→</div>
+        <div class="how-step">
+          <div class="how-step__num">04</div>
+          <div class="how-step__icon">⬇️</div>
+          <h3 class="how-step__title">Download Anytime</h3>
+          <p class="how-step__desc">Click download. The server decrypts on-the-fly and sends you a clean PDF. Temp file is deleted instantly.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>VaultPDF · AES-256 Passwordless Encryption · Built with Flask + Python</p>
+  </footer>
+
+  <!-- Confirm delete modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal__icon">🗑️</div>
+      <h3 class="modal__title">Delete File?</h3>
+      <p class="modal__desc" id="modalDesc">This will permanently delete the encrypted file from the vault.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn--danger" id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
